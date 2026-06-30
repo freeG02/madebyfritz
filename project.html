@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project — Made by Fritz</title>
+  <meta name="description" content="A selected project by Made by Fritz." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body id="top" class="project-page">
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a class="wordmark" href="index.html">fritz</a>
+
+    <div class="header-actions">
+      <button class="pill pill-chat js-chat" type="button" aria-haspopup="dialog" aria-controls="chat-popup">
+        <span class="pill-label">Chat with Fritz</span>
+        <span class="pill-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z" />
+          </svg>
+        </span>
+      </button>
+
+      <button class="pill pill-menu" id="menuBtn" aria-expanded="false" aria-controls="menu-overlay">
+        <span class="pill-label" data-label-open="Close" data-label-closed="Menu">Menu</span>
+        <span class="pill-icon menu-icon" aria-hidden="true">
+          <span class="menu-dot"></span>
+          <span class="menu-dot"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Menu panel ===== -->
+  <div class="menu-overlay" id="menu-overlay" hidden>
+    <nav class="menu-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <div class="menu-socials">
+      <a class="s-instagram" href="#" target="_blank" rel="noopener">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5.5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Instagram</span>
+      </a>
+      <a class="s-behance" href="#" target="_blank" rel="noopener">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z" />
+        </svg>
+        <span>Behance</span>
+      </a>
+      <a class="s-dribbble" href="#" target="_blank" rel="noopener">
+        <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 24C5.385 24 0 18.615 0 12S5.385 0 12 0s12 5.385 12 12-5.385 12-12 12zm10.12-10.358c-.35-.11-3.17-.953-6.384-.438 1.34 3.684 1.887 6.684 1.992 7.308 2.3-1.555 3.936-4.02 4.395-6.87zm-6.115 7.808c-.153-.9-.75-4.032-2.19-7.77l-.066.02c-5.79 2.015-7.86 6.025-8.04 6.4 1.73 1.358 3.92 2.166 6.29 2.166 1.42 0 2.77-.29 4-.814zm-11.62-2.58c.232-.4 3.045-5.055 8.332-6.765.135-.045.27-.084.405-.12-.26-.585-.54-1.167-.832-1.74C7.17 11.775 2.206 11.71 1.756 11.7l-.004.312c0 2.633.998 5.037 2.634 6.855zm-2.42-8.955c.46.008 4.683.026 9.477-1.248-1.698-3.018-3.53-5.558-3.8-5.928-2.868 1.35-5.01 3.99-5.676 7.17zM9.6 2.052c.282.38 2.145 2.914 3.822 6 3.645-1.365 5.19-3.44 5.373-3.702-1.81-1.61-4.19-2.586-6.795-2.586-.825 0-1.63.1-2.4.285zm10.335 3.483c-.218.29-1.935 2.493-5.724 4.04.24.49.47.985.68 1.486.08.18.15.36.22.53 3.41-.43 6.8.26 7.14.33-.02-2.42-.88-4.64-2.31-6.38z" />
+        </svg>
+        <span>Dribbble</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== Chat popup (email + WhatsApp) ===== -->
+  <div class="chat-popup" id="chat-popup" role="dialog" aria-label="Chat with Fritz" hidden>
+    <p class="chat-popup-title">Let&rsquo;s talk</p>
+    <nav class="chat-links" aria-label="Contact options">
+      <a class="chat-link chat-link--email" href="mailto:hello@madebyfritz.com">
+        <span class="chat-link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        </span>
+        <span class="chat-link-text"><strong>Email</strong><span>hello@madebyfritz.com</span></span>
+      </a>
+      <a class="chat-link chat-link--wa" href="https://wa.me/18293562087" target="_blank" rel="noopener">
+        <span class="chat-link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.885 3.488"/></svg>
+        </span>
+        <span class="chat-link-text"><strong>WhatsApp</strong><span>+1 829 356 20 87</span></span>
+      </a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- External link (e.g. "View Website" / "View IG Page") — floats fixed in the
+         page's bottom-left corner; label + link are per-project (see PROJECTS data). -->
+    <a class="pill view-website" href="#" target="_blank" rel="noopener">
+      <span class="pill-label">View Website</span>
+      <span class="pill-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg>
+      </span>
+    </a>
+
+    <!-- ===== Project hero: title + framed cover with category tabs ===== -->
+    <section class="project-hero">
+      <div class="project-top">
+        <p class="eyebrow">Case Study</p>
+        <h1 class="project-title">Project One</h1>
+        <p class="project-meta">2025 &middot; Brand Identity &amp; Website</p>
+      </div>
+
+      <!-- Drop the project cover in: replace data-placeholder with a real <img>.
+           The category tabs sit at the bottom and expand on hover / tap. -->
+      <div class="project-frame">
+        <div class="project-cover">
+          <img src="https://picsum.photos/seed/fritz-1/1600/1000" alt="Project One cover" />
+        </div>
+
+        <div class="project-tabs">
+          <!-- Each tab: a collapsed bar that opens into a "what we did" panel -->
+          <button class="ptab" type="button" aria-expanded="false">
+            <div class="ptab-panel">
+              <p class="ptab-kicker">We worked on the</p>
+              <h2 class="ptab-name">Development</h2>
+              <ul class="ptab-tags">
+                <li>Website</li><li>CMS</li><li>Newsletter</li>
+              </ul>
+              <span class="ptab-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+              </span>
+            </div>
+          </button>
+
+          <button class="ptab" type="button" aria-expanded="false">
+            <div class="ptab-panel">
+              <p class="ptab-kicker">We worked on the</p>
+              <h2 class="ptab-name">Marketing</h2>
+              <ul class="ptab-tags">
+                <li>Strategy</li><li>Social</li><li>Campaign</li>
+              </ul>
+              <span class="ptab-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section: the project (write-up + gallery) — data-driven ===== -->
+    <section class="project-section">
+      <div class="project-intro">
+        <p class="eyebrow">The project</p>
+        <h2 class="project-headline lh-anim" data-lh="1.04">Project One gave us the <span class="kw">opportunity to</span> design and build their brand and website.</h2>
+        <p class="project-lead">Project One is a brand we helped define from the name out — identity, website, and the systems to keep it consistent.</p>
+      </div>
+
+      <!-- Drop project images into these cards (replace data-placeholder with an <img>).
+           4 small cards (like the landing work cards) + 2 tall cards (same width, 2x taller). -->
+      <div class="project-gallery">
+        <div class="gallery-card" data-placeholder="01"></div>
+        <div class="gallery-card" data-placeholder="02"></div>
+        <div class="gallery-card" data-placeholder="03"></div>
+        <div class="gallery-card" data-placeholder="04"></div>
+        <div class="gallery-card gallery-card--tall" data-placeholder="05"></div>
+        <div class="gallery-card gallery-card--tall" data-placeholder="06"></div>
+      </div>
+    </section>
+
+    <!-- ===== Section: the video (16:9) ===== -->
+    <section class="project-section">
+      <div class="project-intro">
+        <p class="eyebrow">The video</p>
+        <h2 class="project-headline lh-anim" data-lh="1.04">We produced a short film that brings the work to life <span class="kw">in motion</span>.</h2>
+        <p class="project-lead">A concise, punchy edit built to live across social and the homepage hero — made to grab attention in the first two seconds.</p>
+      </div>
+
+      <!-- One 16:9 video — drop a <video poster="..."><source src="..."></video> inside;
+           the play button starts it. -->
+      <div class="project-gallery">
+        <div class="gallery-card gallery-card--video">
+          <button class="video-play" type="button" aria-label="Play video">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section: zoom grid — 9 tiles zoom into the centre, then settle into one image ===== -->
+    <section class="zoom-section">
+      <div class="zoom-intro">
+        <p class="zoom-sub">Nine frames from the project, pulled into one focus as you scroll.</p>
+      </div>
+
+      <!-- Full-bleed scroll stage: the 3x3 grid fills the screen, the centre tile
+           zooms up until it fills the screen (100vh) and holds there until the
+           next section takes over.
+           Drop images into each .zoom-cell (replace data-placeholder with an <img>);
+           .zoom-cell--center is the tile that zooms. -->
+      <div class="zoom-track">
+        <div class="zoom-sticky">
+          <div class="zoom-grid">
+            <div class="zoom-cell" data-placeholder="01"></div>
+            <div class="zoom-cell" data-placeholder="02"></div>
+            <div class="zoom-cell" data-placeholder="03"></div>
+            <div class="zoom-cell" data-placeholder="04"></div>
+            <div class="zoom-cell zoom-cell--center" data-placeholder="05"></div>
+            <div class="zoom-cell" data-placeholder="06"></div>
+            <div class="zoom-cell" data-placeholder="07"></div>
+            <div class="zoom-cell" data-placeholder="08"></div>
+            <div class="zoom-cell" data-placeholder="09"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Section: the website (full-width image containers) ===== -->
+    <section class="project-section">
+      <div class="project-intro">
+        <p class="eyebrow">The website</p>
+        <h2 class="project-headline lh-anim" data-lh="1.04">We crafted a captivating website, merging <span class="kw">sleek design</span> with seamless functionality.</h2>
+        <p class="project-lead">By incorporating their brand identity, we delivered an engaging platform that showcases their achievements and propels their mission to create impact.</p>
+      </div>
+
+      <!-- Full-width "wide" containers (~2.5x taller than the small cards). Drop an <img> in. -->
+      <div class="project-gallery">
+        <div class="gallery-card gallery-card--wide" data-placeholder="01"></div>
+        <div class="gallery-card gallery-card--wide" data-placeholder="02"></div>
+        <div class="gallery-card gallery-card--wide" data-placeholder="03"></div>
+      </div>
+    </section>
+
+    <!-- ===== Last section: scroll fills the bar + zooms the frame to the next project ===== -->
+    <section class="next-project">
+      <div class="np-track">
+        <div class="np-sticky">
+          <a class="np-card" href="#">
+            <div class="np-media"><img src="" alt="" /></div>
+            <div class="np-overlay">
+              <div class="np-overlay-text">
+                <p class="np-eyebrow">Next Project</p>
+                <h2 class="np-title">Next Project</h2>
+              </div>
+              <span class="np-percent">0%</span>
+            </div>
+            <div class="np-bar"><span class="np-bar-fill"></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===== Project blueprint data =====
+       This one page is the template for every project. Each work card links to
+       project.html?p=<slug>; the script below fills the page from that slug.
+       To add or edit a project, just edit the PROJECTS object. -->
+  <script>
+    (function () {
+      // load each project at the top (prevents a restored bottom-scroll from
+      // instantly re-triggering the "next project" navigation)
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+      var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+
+      var PROJECTS = {
+        "project-1": {
+          title: "Project One",
+          meta: "2025 &middot; Brand Identity &amp; Website",
+          cover: "https://picsum.photos/seed/fritz-1/1600/1000",
+          headline: "Project One gave us the opportunity to design and build their brand and website.",
+          headlineDim: "opportunity to",
+          lead: "Project One is a brand we helped define from the name out — identity, website, and the systems to keep it consistent.",
+          website: "#",
+          websiteLabel: "View Website",
+          categories: [
+            { name: "Development", tags: ["Website", "CMS", "Newsletter"] },
+            { name: "Marketing", tags: ["Strategy", "Social", "Campaign"] }
+          ]
+        },
+        "project-2": {
+          title: "Project Two",
+          meta: "2024 &middot; Visual Identity",
+          cover: "https://picsum.photos/seed/fritz-2/1600/1000",
+          headline: "Project Two trusted us to shape a bold visual identity from the ground up.",
+          headlineDim: "to shape",
+          lead: "Project Two needed a visual identity that could stand out on the shelf and online, built to scale across everything.",
+          website: "#",
+          websiteLabel: "View Website",
+          categories: [
+            { name: "Branding", tags: ["Logo", "Typography", "Guidelines"] },
+            { name: "Collateral", tags: ["Print", "Packaging", "Stationery"] }
+          ]
+        },
+        "project-3": {
+          title: "Project Three",
+          meta: "2024 &middot; Product Design",
+          cover: "https://picsum.photos/seed/fritz-3/1600/1000",
+          headline: "Project Three asked us to turn a complex product into something effortless.",
+          headlineDim: "to turn",
+          lead: "Project Three is a product team we worked with to turn a dense, complex flow into something that feels effortless.",
+          website: "#",
+          websiteLabel: "View Website",
+          categories: [
+            { name: "Design", tags: ["Wireframes", "UI", "Prototype"] },
+            { name: "Build", tags: ["Frontend", "Handoff", "QA"] }
+          ]
+        },
+        "project-4": {
+          title: "Project Four",
+          meta: "2023 &middot; Marketing Site",
+          cover: "https://picsum.photos/seed/fritz-4/1600/1000",
+          headline: "Project Four came to us to launch a marketing site that earns belief.",
+          headlineDim: "to launch",
+          lead: "Project Four came to us for a launch site — positioning, copy and design that earns belief from the first scroll.",
+          website: "#",
+          websiteLabel: "View Website",
+          categories: [
+            { name: "Strategy", tags: ["Positioning", "Messaging", "Copy"] },
+            { name: "Web", tags: ["Landing", "CMS", "SEO"] }
+          ]
+        },
+        "project-5": {
+          title: "Project Five",
+          meta: "2023 &middot; Mobile App",
+          cover: "https://picsum.photos/seed/fritz-5/1600/1000",
+          headline: "Project Five partnered with us to craft a mobile experience people love.",
+          headlineDim: "to craft",
+          lead: "Project Five is a mobile app we designed end to end, from the user flows to the motion that makes it feel alive.",
+          website: "#",
+          websiteLabel: "View Website",
+          categories: [
+            { name: "Product", tags: ["Flows", "UI", "Motion"] },
+            { name: "System", tags: ["Components", "Tokens", "Docs"] }
+          ]
+        },
+        "project-6": {
+          title: "Project Six",
+          meta: "2022 &middot; Rebrand",
+          cover: "https://picsum.photos/seed/fritz-6/1600/1000",
+          headline: "Project Six relied on us to bring every touchpoint back into focus.",
+          headlineDim: "to bring",
+          lead: "Project Six trusted us with a full rebrand, bringing every touchpoint back into focus across web, social and print.",
+          website: "#",
+          websiteLabel: "View Website",
+          categories: [
+            { name: "Brand", tags: ["Logo", "Voice", "Palette"] },
+            { name: "Rollout", tags: ["Web", "Social", "Print"] }
+          ]
+        }
+      };
+
+      var order = ["project-1", "project-2", "project-3", "project-4", "project-5", "project-6"];
+      var slug = new URLSearchParams(location.search).get("p");
+      var p = PROJECTS[slug] || PROJECTS[order[0]];
+      if (!p) return;
+
+      document.title = p.title + " — Made by Fritz";
+
+      var titleEl = document.querySelector(".project-title");
+      if (titleEl) titleEl.textContent = p.title;
+
+      var metaEl = document.querySelector(".project-meta");
+      if (metaEl) metaEl.innerHTML = p.meta;
+
+      var cover = document.querySelector(".project-cover");
+      if (cover) {
+        cover.innerHTML = '<img src="' + p.cover + '" alt="' + p.title + ' cover">';
+        cover.removeAttribute("data-placeholder");
+      }
+
+      if (p.accent) document.body.style.setProperty("--accent", p.accent);
+
+      var tabs = document.querySelector(".project-tabs");
+      if (tabs) {
+        tabs.innerHTML = p.categories.map(function (c) {
+          var tagList = c.tags.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+          return '<button class="ptab" type="button" aria-expanded="false">' +
+            '<div class="ptab-panel">' +
+              '<p class="ptab-kicker">We worked on the</p>' +
+              '<h2 class="ptab-name">' + c.name + '</h2>' +
+              '<ul class="ptab-tags">' + tagList + '</ul>' +
+              '<span class="ptab-arrow" aria-hidden="true">' + ARROW + '</span>' +
+            '</div>' +
+          '</button>';
+        }).join("");
+      }
+
+      var headline = document.querySelector(".project-headline");
+      if (headline && p.headline) {
+        var hi = p.headlineDim ? p.headline.indexOf(p.headlineDim) : -1;
+        if (hi >= 0) {
+          headline.innerHTML = p.headline.slice(0, hi) +
+            '<span class="kw">' + p.headlineDim + '</span>' +
+            p.headline.slice(hi + p.headlineDim.length);
+        } else {
+          headline.textContent = p.headline;
+        }
+      }
+
+      var lead = document.querySelector(".project-lead");
+      if (lead && p.lead) lead.textContent = p.lead;
+
+      var web = document.querySelector(".view-website");
+      if (web) {
+        if (p.website) web.setAttribute("href", p.website);
+        var webLabel = web.querySelector(".pill-label");
+        if (webLabel && p.websiteLabel) webLabel.textContent = p.websiteLabel;
+      }
+
+      // next project (wraps around the order)
+      var curSlug = (slug && PROJECTS[slug]) ? slug : order[0];
+      var nextSlug = order[(order.indexOf(curSlug) + 1) % order.length];
+      var npData = PROJECTS[nextSlug];
+      if (npData) {
+        var npTitleEl = document.querySelector(".np-title");
+        if (npTitleEl) npTitleEl.textContent = npData.title;
+        var npCardEl = document.querySelector(".np-card");
+        if (npCardEl) npCardEl.setAttribute("href", "project.html?p=" + nextSlug);
+        var npImg = document.querySelector(".np-media img");
+        if (npImg) { npImg.src = npData.cover; npImg.alt = npData.title + " preview"; }
+      }
+
+      // Seamless entry: if we arrived from a "next project" scroll, start with that
+      // same image FULLSCREEN and shrink it into the cover frame (no cut).
+      try {
+        var fromCover = sessionStorage.getItem("npCover");
+        if (fromCover) {
+          sessionStorage.removeItem("npCover");
+          var frame = document.querySelector(".project-frame");
+          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (frame && !reduce) {
+            window.scrollTo(0, 0);
+            var ov = document.createElement("div");
+            ov.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;z-index:200;overflow:hidden;background:#0b0c0e;border-radius:0;";
+            var oi = document.createElement("img");
+            oi.src = fromCover;
+            oi.style.cssText = "width:100%;height:100%;object-fit:cover;display:block;";
+            ov.appendChild(oi);
+            document.body.appendChild(ov);
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                var r = frame.getBoundingClientRect();
+                var ease = "cubic-bezier(0.16,1,0.3,1)";
+                ov.style.transition = "top 0.75s " + ease + ", left 0.75s " + ease +
+                  ", width 0.75s " + ease + ", height 0.75s " + ease + ", border-radius 0.75s " + ease;
+                ov.style.top = r.top + "px";
+                ov.style.left = r.left + "px";
+                ov.style.width = r.width + "px";
+                ov.style.height = r.height + "px";
+                ov.style.borderRadius = getComputedStyle(frame).borderRadius;
+              });
+            });
+            setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 950);
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
