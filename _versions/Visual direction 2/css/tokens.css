@@ -1,0 +1,151 @@
+/* =============================================================================
+   Made by Fritz — Visual Direction 2
+   tokens.css — the SHARED FOUNDATION. Import this first, from every page.
+
+   Editorial / gallery minimalism. Two typefaces only (Helvetica Neue + IBM
+   Plex Mono). Warm neutral palette, no fixed accent — real photography supplies
+   the single saturated moment per composition. Flat, sharp, text-first.
+
+   Rules baked in here:
+     - 4px base unit for EVERY measurement (margin, gutter, padding, radius,
+       offset). No arbitrary px. Use the --space-* / --u tokens.
+     - 20px page margin, fixed on all breakpoints. 16px gutter. 8px baseline.
+     - 12 / 8 / 1 column grid across the five explicit breakpoints below.
+     - Sharp corners (--radius-0). No rounded cards, no pills.
+
+   Do not add a third typeface for any reason. Coordinate before editing —
+   both the landing/home owner and the about/work/detail pages import this file.
+   ========================================================================== */
+
+/* IBM Plex Mono — not a system font anywhere, so it must be loaded.
+   Loaded here so importing tokens.css is enough. For best performance a page
+   MAY instead preconnect + <link> it in <head> and drop this @import; the
+   font family / weights must stay identical either way (400 + 500). */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+/* Helvetica Neue is NOT self-hosted (no licensed web-font file yet). On Windows
+   it is unavailable and falls back to Arial — the accepted default for now.
+   Flag it if we license/self-host a web-font file and this needs an @font-face. */
+
+:root {
+  /* ===== Color — warm, not pure black/white ================================
+     No fixed accent color. One saturated moment per page comes from real
+     photography. A single inverted section (ink bg / surface text) is fine. */
+  --c-canvas:  #efeee9;  /* app/page background (the outermost surface)      */
+  --c-surface: #f7f6f2;  /* content "page" area sitting on the canvas        */
+  --c-ink:     #161511;  /* primary text / headlines                          */
+  --c-dim:     #6f6d66;  /* secondary + meta text (mono labels, captions)     */
+  --c-line:    #d8d6cf;  /* hairlines, borders, dossier rules                 */
+
+  /* Semantic pairings (compose the inverted "moment" from the base tokens). */
+  --c-bg:        var(--c-canvas);
+  --c-fg:        var(--c-ink);
+  --c-bg-invert: var(--c-ink);      /* dark section background */
+  --c-fg-invert: var(--c-surface);  /* text on the dark section */
+
+  /* ===== Type families — ONLY these two, anywhere ==========================
+     Helvetica reads editorial; mono reads like a spec sheet / dossier. The
+     contrast between them is the point. */
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Consolas, monospace;
+
+  /* Weights */
+  --fw-body:     400;  /* Helvetica body */
+  --fw-label:    500;  /* slightly emphasized mono labels */
+  --fw-label-r:  400;  /* regular mono labels */
+  --fw-head:     800;  /* giant headlines (valid range 700–900) */
+  --fw-head-max: 900;
+
+  /* ===== Base unit & spacing scale — 4px, no exceptions ====================
+     Everything spatial is a multiple of --u. Reach for a named step; only fall
+     back to calc(var(--u) * n) when you need a step the scale doesn't name. */
+  --u: 4px;
+  --space-1:  4px;   /* 1u  */
+  --space-2:  8px;   /* 2u  — freeform/scatter baseline unit */
+  --space-3:  12px;  /* 3u  */
+  --space-4:  16px;  /* 4u  — grid gutter */
+  --space-5:  20px;  /* 5u  — page margin */
+  --space-6:  24px;  /* 6u  */
+  --space-8:  32px;  /* 8u  */
+  --space-10: 40px;  /* 10u */
+  --space-12: 48px;  /* 12u */
+  --space-16: 64px;  /* 16u */
+  --space-20: 80px;  /* 20u */
+  --space-24: 96px;  /* 24u */
+  --space-32: 128px; /* 32u */
+
+  /* Sharp, text-first UI — flat corners everywhere. */
+  --radius-0: 0;
+
+  /* Hairline */
+  --hair: 1px;
+
+  /* ===== Grid ==============================================================
+     Strict grid, free composition. Every edge lands on a real column line;
+     vertical position snaps to the 8px baseline. */
+  --grid-margin:   20px;  /* fixed on ALL breakpoints — does not scale up */
+  --grid-gutter:   16px;
+  --grid-baseline: 8px;
+  --grid-cols:     12;    /* redefined per breakpoint below */
+  --content-max:   1680px;/* cap on wide monitors so margined content
+                             doesn't stretch too thin (full-bleed still
+                             extends to the true viewport edge) */
+
+  /* ===== Type scale ========================================================
+     Tiny mono labels vs. huge display headlines — the size contrast is
+     deliberate. Headlines are fluid; labels/body are fixed. */
+  --fs-label:  12px;  /* tiny uppercase mono: nav, captions, 01/68, tags */
+  --fs-meta:   14px;  /* mono meta a touch larger than a label */
+  --fs-body:   16px;  /* Helvetica body */
+  --fs-lead:   20px;  /* intro / lead paragraph */
+  --fs-h3:     28px;
+  --fs-h2:     clamp(40px, 6vw, 88px);
+  --fs-h1:     clamp(64px, 12vw, 200px);  /* giant graphic headline */
+
+  --lh-tight:  0.92;  /* giant headlines */
+  --lh-head:   1.02;
+  --lh-body:   1.5;
+  --lh-label:  1.2;
+
+  /* Tracking — tight on display, open on tiny mono labels */
+  --ls-head:  -0.02em;
+  --ls-body:   0;
+  --ls-label:  0.08em;  /* uppercase mono breathes a little */
+
+  /* ===== Motion (kept minimal; text-first, not animation-first) =========== */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur:  240ms;
+
+  /* Layering */
+  --z-header: 100;
+  --z-overlay: 200;
+}
+
+/* =============================================================================
+   Responsive column count. Five EXPLICIT ranges — laptop and wide-monitor each
+   get their own range on purpose (a past project squeezed the laptop range).
+     Mobile        <600px      1 column
+     Tablet        600–1023px  8 columns
+     Laptop        1024–1439px 12 columns
+     Desktop       1440–1919px 12 columns
+     Wide monitor  1920px+     12 columns, content capped at --content-max
+   Margin stays 20px throughout; only the column count / cap change.
+   ========================================================================== */
+:root { --grid-cols: 1; }                                  /* Mobile  <600 */
+
+@media (min-width: 600px)  { :root { --grid-cols: 8;  } }  /* Tablet  600–1023 */
+@media (min-width: 1024px) { :root { --grid-cols: 12; } }  /* Laptop  1024–1439 */
+@media (min-width: 1440px) { :root { --grid-cols: 12; } }  /* Desktop 1440–1919 */
+@media (min-width: 1920px) { :root { --grid-cols: 12; } }  /* Wide    1920+ */
+
+/* Convenience: a reusable grid container. Margined content sits inside
+   --content-max on wide screens; add a `bleed` modifier per element when you
+   deliberately want full-viewport width. */
+.vd2-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), 1fr);
+  gap: var(--grid-gutter);
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
