@@ -152,6 +152,9 @@ a { color: inherit; text-decoration: none; }
 .arrow-link:hover .arrow { transform: translateX(var(--space-1)); }
 
 /* ============================ SECTION 1 · HERO =========================== */
+/* Top-align the headline with the image (like the reference), rather than
+   vertically centering the row. */
+.hero .inner { align-items: start; }
 .hero .copy { grid-column: 1 / 7; display: flex; flex-direction: column; gap: var(--space-5); align-items: flex-start; }
 /* Headline sized (in vw) to fill its column; the paragraph fills the same
    column, so the headline's length matches the paragraph's length below it
