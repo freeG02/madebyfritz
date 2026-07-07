@@ -92,7 +92,7 @@ a { color: inherit; text-decoration: none; }
   min-height: 100vh;                 /* every section fills the viewport */
   display: grid;
   align-content: center;
-  padding: var(--space-20) var(--grid-margin);
+  padding: var(--space-12) var(--grid-margin);
   border-bottom: var(--hair) solid var(--c-line);
 }
 .section > .inner {
@@ -157,10 +157,12 @@ a { color: inherit; text-decoration: none; }
 .hero .media { grid-column: 8 / 13; }
 
 /* ============================ SECTION 2 · STORY ========================== */
-.story .inner { row-gap: var(--space-12); }
+.story .inner { row-gap: var(--space-8); }
 .story .title { grid-column: 1 / 13; }
 .story .lede  { grid-column: 1 / 5; display: flex; flex-direction: column; gap: var(--space-5); }
-.story .figure { grid-column: 6 / 13; display: flex; flex-direction: column; gap: var(--space-4); }
+.story .figure { grid-column: 7 / 13; display: flex; flex-direction: column; gap: var(--space-4); }
+.story .figure .media.ar-wide { max-height: 38vh; }   /* keep 16:9, cap height so the section holds ~100vh */
+.story .filmstrip .media { max-height: 11vh; }        /* keep the thumbnail rail compact */
 .story .caption { display: flex; justify-content: space-between; }
 .story .filmstrip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
 
@@ -184,11 +186,14 @@ a { color: inherit; text-decoration: none; }
 }
 .life .pin { flex: 0 0 auto; display: flex; flex-direction: column; gap: var(--space-2); }
 .life .pin .label { font-size: 10px; }
-.life .pin-1 { width: 15%; margin-top: var(--space-16); }
-.life .pin-2 { width: 20%; margin-top: 0; }
-.life .pin-3 { width: 16%; margin-top: var(--space-24); }
-.life .pin-4 { width: 22%; margin-top: var(--space-8); }
-.life .pin-5 { width: 15%; margin-top: var(--space-20); }
+/* Pins sized by viewport height so the scatter scales with the section and
+   holds ~100vh; aspect-ratio classes still fix each container's shape. */
+.life .pin .media { height: var(--pin-h); width: auto; }
+.life .pin-1 { --pin-h: 34vh; margin-top: 6vh; }
+.life .pin-2 { --pin-h: 46vh; margin-top: 0; }
+.life .pin-3 { --pin-h: 38vh; margin-top: 10vh; }
+.life .pin-4 { --pin-h: 44vh; margin-top: 3vh; }
+.life .pin-5 { --pin-h: 34vh; margin-top: 8vh; }
 
 /* ============================ SECTION 5 · FAQ =========================== */
 .faq .head { grid-column: 1 / 5; align-self: start; position: sticky; top: 20vh; }
@@ -216,8 +221,9 @@ a { color: inherit; text-decoration: none; }
   .approach .spec { grid-template-columns: 1fr; }
   .approach .spec .accent { grid-column: 1; grid-row: auto; }
   .faq .head { position: static; }
-  .life .scatter { flex-wrap: wrap; justify-content: flex-start; }
+  .life .scatter { flex-wrap: wrap; justify-content: flex-start; gap: var(--grid-gutter); }
   .life .pin { width: 46% !important; margin-top: 0 !important; }
+  .life .pin .media { height: auto !important; width: 100%; }   /* back to width-based on small screens */
 }
 @media (max-width: 599px) {
   .story .filmstrip { grid-template-columns: repeat(2, 1fr); }
