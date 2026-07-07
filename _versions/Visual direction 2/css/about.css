@@ -162,14 +162,18 @@ a { color: inherit; text-decoration: none; }
 
 /* ============================ SECTION 2 · STORY ========================== */
 .story .inner { row-gap: var(--space-8); align-items: start; }
-/* The giant "OUR STORY" title is sized (in vw) to fill its column, and the
-   paragraph fills the same column — so the title's length matches the length
-   of the paragraph below it. */
-.story .story-head { grid-column: 1 / 8; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
-.story .story-head .title { white-space: nowrap; font-size: clamp(40px, 9.7vw, 160px); line-height: 0.92; }
-.story .story-head .story-para { width: 100%; max-width: none; }
-.story .figure { grid-column: 9 / 13; display: flex; flex-direction: column; gap: var(--space-4); }
-.story .figure .media.ar-wide { max-height: 38vh; }   /* keep 16:9, cap height so the section holds ~100vh */
+/* Giant "OUR STORY" title, one line. */
+.story .title { grid-column: 1 / 13; white-space: nowrap; font-size: clamp(40px, 9.7vw, 160px); line-height: 0.92; }
+/* Chapter block (reference "A LAMP NAMED LUXO / 1979–1991" style): a bold
+   two-line heading whose TOP aligns with the image top (both on grid row 3);
+   the heading is sized to fill its column so its length matches the paragraph
+   directly below it. */
+.story .chapter { grid-column: 1 / 5; grid-row: 3; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+.story .chapter-title { font-family: var(--font-display); font-weight: var(--fw-head); text-transform: uppercase; letter-spacing: var(--ls-head); line-height: 1.02; font-size: clamp(20px, 2.55vw, 36px); margin: 0; }
+.story .chapter-title .l1 { white-space: nowrap; }
+.story .chapter-para { width: 100%; max-width: none; }
+.story .figure { grid-column: 5 / 13; grid-row: 3; display: flex; flex-direction: column; gap: var(--space-4); }
+.story .figure .media.ar-wide { max-height: 46vh; }   /* keep 16:9, cap height so the section holds ~100vh */
 .story .filmstrip .media { max-height: 11vh; }        /* keep the thumbnail rail compact */
 .story .caption { display: flex; justify-content: space-between; }
 .story .filmstrip { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
@@ -229,7 +233,8 @@ a { color: inherit; text-decoration: none; }
   .approach .spec { grid-template-columns: 1fr; }
   .approach .spec .accent { grid-column: 1; grid-row: auto; }
   .faq .head { position: static; }
-  .story .story-head .title { white-space: normal; font-size: clamp(40px, 15vw, 110px); }
+  .story .title { white-space: normal; font-size: clamp(40px, 15vw, 110px); }
+  .story .chapter-title .l1 { white-space: normal; }
   .hero .copy .title { white-space: normal; font-size: clamp(40px, 14vw, 104px); }
   .life .scatter { flex-wrap: wrap; justify-content: flex-start; gap: var(--grid-gutter); }
   .life .pin { width: 46% !important; margin-top: 0 !important; }
