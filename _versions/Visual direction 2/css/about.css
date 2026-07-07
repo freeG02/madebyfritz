@@ -157,10 +157,14 @@ a { color: inherit; text-decoration: none; }
 .hero .media { grid-column: 8 / 13; }
 
 /* ============================ SECTION 2 · STORY ========================== */
-.story .inner { row-gap: var(--space-8); }
-.story .title { grid-column: 1 / 13; }
-.story .lede  { grid-column: 1 / 5; display: flex; flex-direction: column; gap: var(--space-5); }
-.story .figure { grid-column: 7 / 13; display: flex; flex-direction: column; gap: var(--space-4); }
+.story .inner { row-gap: var(--space-8); align-items: start; }
+/* The giant "OUR STORY" title is sized (in vw) to fill its column, and the
+   paragraph fills the same column — so the title's length matches the length
+   of the paragraph below it. */
+.story .story-head { grid-column: 1 / 8; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+.story .story-head .title { white-space: nowrap; font-size: clamp(40px, 9.7vw, 160px); line-height: 0.92; }
+.story .story-head .story-para { width: 100%; max-width: none; }
+.story .figure { grid-column: 9 / 13; display: flex; flex-direction: column; gap: var(--space-4); }
 .story .figure .media.ar-wide { max-height: 38vh; }   /* keep 16:9, cap height so the section holds ~100vh */
 .story .filmstrip .media { max-height: 11vh; }        /* keep the thumbnail rail compact */
 .story .caption { display: flex; justify-content: space-between; }
@@ -221,6 +225,7 @@ a { color: inherit; text-decoration: none; }
   .approach .spec { grid-template-columns: 1fr; }
   .approach .spec .accent { grid-column: 1; grid-row: auto; }
   .faq .head { position: static; }
+  .story .story-head .title { white-space: normal; font-size: clamp(40px, 15vw, 110px); }
   .life .scatter { flex-wrap: wrap; justify-content: flex-start; gap: var(--grid-gutter); }
   .life .pin { width: 46% !important; margin-top: 0 !important; }
   .life .pin .media { height: auto !important; width: 100%; }   /* back to width-based on small screens */
